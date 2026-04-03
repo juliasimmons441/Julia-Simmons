@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julia Simmons</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f8f5f0;
+    --ink: #1a1714;
+    --muted: #7a7470;
+    --rule: #d8d3cd;
+    --accent: #2a4a3e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 4rem;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.15s forwards;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-tagline {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.45s forwards;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn:hover { background: var(--ink); color: var(--cream); }
+
+  .btn-ghost { border-color: var(--rule); color: var(--muted); }
+  .btn-ghost:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+
+  .hero-right {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .stat-box { background: var(--cream); padding: 2rem 1.8rem; }
+
+  .stat-number {
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+    color: var(--accent);
+  }
+
+  .stat-number em { font-style: italic; }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-divider { width: 100%; height: 1px; background: var(--rule); }
+
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-title { font-size: 2.4rem; font-weight: 300; letter-spacing: -0.01em; }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-body p {
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+    color: #2e2b28;
+  }
+
+  .about-body p:last-child { margin-bottom: 0; }
+
+  .aside-block { margin-bottom: 2.5rem; }
+
+  .aside-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .aside-value { font-size: 0.95rem; font-weight: 300; line-height: 1.6; color: var(--ink); }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .exp-item:last-child { border-bottom: 1px solid var(--rule); }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-company { font-size: 0.88rem; font-style: italic; color: var(--muted); }
+
+  .exp-title { font-size: 1.4rem; font-weight: 400; margin-bottom: 0.8rem; }
+
+  .exp-description { font-size: 1rem; font-weight: 300; line-height: 1.75; color: #3a3633; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .skill-block { background: var(--cream); padding: 2.5rem; }
+
+  .skill-block-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .skill-list { list-style: none; }
+
+  .skill-list li {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink);
+    padding: 0.25rem 0;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .contact-intro em { font-style: italic; color: var(--accent); }
+
+  .contact-row {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contact-row:first-child { border-top: 1px solid var(--rule); }
+
+  .contact-row-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-row-value { font-size: 1rem; font-weight: 300; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.8rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Julia Simmons</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-label">Boise, Idaho, 2026</p>
+    <h1>Julia<br><em>Simmons</em></h1>
+    <p class="hero-tagline">Accountancy student with a passion for tax law, a sharp eye for detail, and a clear direction for where she is headed.</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn">Learn More</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-number">3.6</div>
+        <div class="stat-label">GPA</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number"><em>4</em></div>
+        <div class="stat-label">Years Dean's List</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Roles at BSU</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number"><em>MTax</em></div>
+        <div class="stat-label">Next Goal</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<section id="about">
+  <div class="section-header">
+    <span class="section-label">01</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I am finishing my Bachelor of Business Administration in Accountancy at Boise State University this May 2026. This semester, a federal taxation course changed the direction of my career. I found that tax is exactly the kind of work I want to do, and I have been pursuing it with focus ever since.</p>
+      <p>My goal is to pursue a Master of Taxation and a J.D.. I am drawn to tax because it sits at the intersection of law, business, and problem solving, and because the work demands the kind of precision and care I already bring to everything I do.</p>
+      <p>At the Bronco Shop, I spent years building real accounting skills: reconciling accounts, preparing journal entries, managing A/R reporting, and supporting audit documentation. Alongside that, a marketing internship taught me how to research, synthesize, and present complex information clearly, a skill that carries directly into tax law research.</p>
+    </div>
+    <div class="about-aside">
+      <div class="aside-block">
+        <p class="aside-label">Education</p>
+        <p class="aside-value">BBA in Accountancy<br>Boise State University<br>May 2026</p>
+      </div>
+      <div class="aside-block">
+        <p class="aside-label">Location</p>
+        <p class="aside-value">Boise, Idaho</p>
+      </div>
+      <div class="aside-block">
+        <p class="aside-label">Looking For</p>
+        <p class="aside-value">A tax internship where I can do real work and learn from experienced people</p>
+      </div>
+      <div class="aside-block">
+        <p class="aside-label">Long-Term Goals</p>
+        <p class="aside-value">Master of Taxation and a J.D.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="experience">
+  <div class="section-header">
+    <span class="section-label">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+
+  <div class="experience-list">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Sept 2024 to Jan 2026</p>
+        <p class="exp-company">Bronco Shop, BSU</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-title">Accounting Assistant</h3>
+        <p class="exp-description">I processed interdepartmental charges, monitored accounts, and ensured accurate allocations across departments. Day to day, I generated and reviewed A/R reports through POS systems, performed monthly account reconciliations, and resolved discrepancies between internal records and vendor accounts. I also supported audit documentation and helped maintain internal controls compliance, and that work that taught me how much accuracy and consistency matter when real money and real decisions are on the line.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Sept 2024 to May 2025</p>
+        <p class="exp-company">College of Business and Economics, BSU</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-title">Marketing Intern</h3>
+        <p class="exp-description">I conducted competitive market research, analyzed industry trends, and presented findings directly to the Dean of Students. That experience sharpened my ability to take a complex body of information, figure out what matters, and explain it to someone who needs to make a decision. I used Power BI, Alteryx, and Excel throughout, and those are skills I carry into tax research and reporting today.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Aug 2022 to Sept 2024</p>
+        <p class="exp-company">Bronco Shop, BSU</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-title">Sales Associate</h3>
+        <p class="exp-description">I processed over 100 daily POS transactions (cash, credit, returns, and exchanges) with a consistent record of accuracy. I built relationships with repeat customers and learned early on that doing things right the first time is always faster than fixing mistakes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="skills">
+  <div class="section-header">
+    <span class="section-label">03</span>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <p class="skill-block-title">Accounting & Analysis</p>
+      <ul class="skill-list">
+        <li>Account Reconciliation</li>
+        <li>Accounts Receivable Reporting</li>
+        <li>Journal Entries</li>
+        <li>Variance Analysis</li>
+        <li>Audit Documentation</li>
+        <li>Tax Law Research</li>
+      </ul>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-title">Technology</p>
+      <ul class="skill-list">
+        <li>Microsoft Excel (Advanced)</li>
+        <li>Power BI</li>
+        <li>Alteryx</li>
+        <li>Microsoft Office Suite</li>
+        <li>POS Systems</li>
+        <li>Data Visualization</li>
+      </ul>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-title">Research & Communication</p>
+      <ul class="skill-list">
+        <li>Market Research</li>
+        <li>Competitor Analysis</li>
+        <li>Strategic Presentations</li>
+        <li>Written Reporting</li>
+        <li>Stakeholder Communication</li>
+        <li>Keyword Strategy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="contact">
+  <div class="section-header">
+    <span class="section-label">04</span>
+    <h2 class="section-title">Contact</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">I am looking for a tax internship where I can <em>do real work</em> and learn from people who know the field well.</p>
+    </div>
+    <div class="contact-details">
+      <div class="contact-row">
+        <span class="contact-row-label">Email</span>
+        <span class="contact-row-value">simmonsjulia203@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">Phone</span>
+        <span class="contact-row-value">(907) 841-2744</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">Location</span>
+        <span class="contact-row-value">Boise, Idaho</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Julia Simmons, 2026</p>
+  <p>BBA Accountancy, Boise State University</p>
+</footer>
+
+</body>
+</html>
